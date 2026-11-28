@@ -494,6 +494,7 @@ $('pauseToTitle').addEventListener('click', async () => {
 });
 $('redo').addEventListener('click', takeRedo);
 $('adSettings').addEventListener('click', () => Ads.showPrivacyOptions());
+if (NATIVE) $('storeLink').remove(); // アプリ内では自分自身のストアへのリンクになるので出さない
 Ads.onReady(() => $('adSettings').classList.toggle('hidden', !Ads.privacyOptionsRequired));
 // 広告の表示中は音を止める
 Ads.setAudioHooks({
