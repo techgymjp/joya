@@ -238,7 +238,7 @@ h1 {
   display: grid; place-items: center;
   border: 1px solid var(--gold); color: var(--gold); font-size: 14px;
 }
-.howto-panel p { margin: 4px 0 0 38px; line-height: 1.75; font-size: 15px; color: var(--ink-dim); }
+.howto-panel p { margin: 4px 0 0; margin-inline-start: 38px; line-height: 1.75; font-size: 15px; color: var(--ink-dim); }
 .howto-panel p b { color: var(--ink); font-weight: 600; }
 .howto-panel .buttons { margin-top: 18px; }
 
@@ -252,15 +252,34 @@ h1 {
 }
 .lang-btn:hover { color: var(--ink); border-color: var(--gold); }
 
-/* 英語表示の調整 */
-:lang(en) h1 { letter-spacing: 0.06em; padding-left: 0; font-size: clamp(38px, 10vw, 60px); }
-:lang(en) .sub, :lang(en) .bonnou-caption { letter-spacing: 0.04em; }
-:lang(en) .bonnou { letter-spacing: 0.03em; font-size: clamp(26px, 6vw, 44px); }
-:lang(en) .kinga { letter-spacing: 0.06em; padding-left: 0; }
-:lang(en) .banner .b-main { letter-spacing: 0.08em; }
-:lang(en) .rank, :lang(en) .popup .p-main, :lang(en) .howto-panel h2 { letter-spacing: 0.05em; }
-:lang(en) .count { font-size: 24px; }
-:lang(en) .count .label { margin-right: 6px; }
+/* 言語の選択 */
+.lang-pick { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 14px auto 0; color: var(--ink-dim); font-size: 14px; }
+.lang-pick .lang-btn { margin: 0; appearance: none; -webkit-appearance: none; text-align: center; text-align-last: center; padding: 5px 18px; }
+.lang-pick .lang-btn option { background: #10142a; color: var(--ink); }
+
+/* 日本語以外の表示の調整（字間を詰める） */
+:root:not(:lang(ja)) h1 { letter-spacing: 0.06em; padding-left: 0; font-size: clamp(38px, 10vw, 60px); }
+:root:not(:lang(ja)) .sub, :root:not(:lang(ja)) .bonnou-caption { letter-spacing: 0.04em; }
+:root:not(:lang(ja)) .bonnou { letter-spacing: 0.03em; font-size: clamp(26px, 6vw, 44px); }
+:root:not(:lang(ja)) .kinga { letter-spacing: 0.06em; padding-left: 0; }
+:root:not(:lang(ja)) .banner .b-main { letter-spacing: 0.08em; }
+:root:not(:lang(ja)) .rank, :root:not(:lang(ja)) .popup .p-main, :root:not(:lang(ja)) .howto-panel h2 { letter-spacing: 0.05em; }
+:root:not(:lang(ja)) .count { font-size: 24px; }
+:root:not(:lang(ja)) .count .label { margin-inline-end: 6px; }
+@media (max-height: 500px) {
+  :root:not(:lang(ja)) h1 { font-size: 40px; }
+  .lang-pick { margin-top: 8px; }
+}
+@keyframes bannerInPlain { from { opacity: 0; } to { opacity: 1; } }
+
+/* 文字ごとのフォント（中国語・韓国語に日本語の字形が出ないように） */
+:root:lang(zh-TW) { --font: "Noto Serif TC", "Noto Serif CJK TC", "PMingLiU", serif; }
+:root:lang(ko) { --font: "Noto Serif KR", "Noto Serif CJK KR", "Batang", serif; }
+:root:lang(th) { --font: "Noto Serif Thai", "Noto Sans Thai", "Thonburi", serif; }
+:root:lang(ar) { --font: "Noto Naskh Arabic", "Noto Sans Arabic", "Geeza Pro", serif; }
+/* アラビア語・タイ語は字間を空けると文字のつながりが崩れる */
+:root:lang(ar) *, :root:lang(th) * { letter-spacing: 0 !important; }
+:root:lang(ar) .banner, :root:lang(th) .banner { animation-name: bannerInPlain; }
 
 /* ロード画面 */
 #loading { background: #05070f; z-index: 10; }

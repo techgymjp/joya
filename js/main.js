@@ -1,8 +1,7 @@
 // 除夜の鐘 — ゲーム進行
 import { World, TEMPLE_DEFS } from './world.js';
 import { BellAudio } from './audio.js';
-import { BONNOU, BONNOU_EN } from './bonnou.js';
-import { t as tr, getLang, setLang, applyStatic, NATIVE } from './i18n.js';
+import { t as tr, getLang, setLang, applyStatic, NATIVE, LANGS } from './i18n.js';
 import { Q } from './quality.js';
 
 const Ads = window.Ads;
@@ -150,7 +149,7 @@ function templeName(i) { return tr('temples')[i]; }
 function wordAt(n) {
   const i = game.words[n];
   if (i === undefined) return '';
-  return (getLang() === 'en' ? BONNOU_EN : BONNOU)[i];
+  return tr('bonnou')[i];
 }
 
 function setBonnou() {
@@ -381,7 +380,7 @@ function startGame(total) {
   game.combo = 0;
   game.maxCombo = 0;
   game.stats = { great: 0, good: 0, ok: 0, bad: 0, reso: 0 };
-  game.words = shuffle(BONNOU.map((_, i) => i)).slice(0, total);
+  game.words = shuffle(tr('bonnou').map((_, i) => i)).slice(0, total);
   game.lastStrikeT = -99;
   game.lastPower = 0;
   game.pending = [];
@@ -460,8 +459,10 @@ async function beginWhenReady() {
   startGame(108);
 }
 $('start').addEventListener('click', beginWhenReady);
-document.querySelectorAll('[data-lang-toggle]').forEach((b) => {
-  b.addEventListener('click', () => { setLang(getLang() === 'ja' ? 'en' : 'ja'); applyLang(); });
+document.querySelectorAll('select[data-lang-select]').forEach((sel) => {
+  for (const [code, name] of LANGS) sel.add(new Option(name, code));
+  sel.value = getLang();
+  sel.addEventListener('change', () => { setLang(sel.value); applyLang(); });
 });
 $('howtoStart').addEventListener('click', () => { $('howto').classList.add('hidden'); beginWhenReady(); });
 $('openHowto').addEventListener('click', () => {
@@ -697,7 +698,7 @@ const nextFrame = () => new Promise((r) => requestAnimationFrame(() => r()));
     await nextFrame();
     await nextFrame();
     world = new World($('scene'));
-    window.__joya = { world, game, audio }; // @web-only
+    window.__joya = { world, game, audio, tr, setLang, applyLang }; // @web-only
     setProgress(0.25);
     await world.warmup((v) => setProgress(v * 0.75));
     // 鐘の音をロード中に「録音」しておく（撞くときは再生するだけにして、スマホの音切れを防ぐ）
