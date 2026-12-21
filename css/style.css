@@ -261,8 +261,10 @@ h1 {
 :root:not(:lang(ja)) h1 { letter-spacing: 0.06em; padding-left: 0; font-size: clamp(38px, 10vw, 60px); }
 :root:not(:lang(ja)) .sub, :root:not(:lang(ja)) .bonnou-caption { letter-spacing: 0.04em; }
 :root:not(:lang(ja)) .bonnou { letter-spacing: 0.03em; font-size: clamp(26px, 6vw, 44px); }
-:root:not(:lang(ja)) .kinga { letter-spacing: 0.06em; padding-left: 0; }
-:root:not(:lang(ja)) .banner .b-main { letter-spacing: 0.08em; }
+:root:not(:lang(ja)) .kinga { letter-spacing: 0.04em; padding-left: 0; font-size: clamp(26px, 4.2vw, 38px); line-height: 1.25; }
+:root:not(:lang(ja)) #result .kinga { letter-spacing: 0.04em; }
+:root:not(:lang(ja)) #result .buttons .btn { min-width: 0; padding-left: 16px; padding-right: 16px; }
+:root:not(:lang(ja)) .banner .b-main { letter-spacing: 0.06em; font-size: clamp(30px, 6vw, 52px); }
 :root:not(:lang(ja)) .rank, :root:not(:lang(ja)) .popup .p-main, :root:not(:lang(ja)) .howto-panel h2 { letter-spacing: 0.05em; }
 :root:not(:lang(ja)) .count { font-size: 24px; }
 :root:not(:lang(ja)) .count .label { margin-inline-end: 6px; }

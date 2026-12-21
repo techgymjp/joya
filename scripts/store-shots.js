@@ -8,6 +8,7 @@ const path = require('path');
 const { chromium } = require('playwright');
 const RAW = path.join(__dirname, '..', 'docs', 'store', 'raw');
 const URL = process.env.URL || 'http://localhost:8123/index.html?q=high';
+const SCENES = new Set((process.env.SCENES || 'feature,title,pull,resonance,countdown,result').split(','));
 const LANGS = (process.env.LANGS || 'ja,en,es,pt,de,fr,it,ko,zh-TW,id,ru,vi,tr,th,ar').split(',');
 
 (async () => {
@@ -22,6 +23,7 @@ const LANGS = (process.env.LANGS || 'ja,en,es,pt,de,fr,it,ko,zh-TW,id,ru,vi,tr,t
   };
   const setLang = (p, l) => p.evaluate((l) => { window.__joya.setLang(l); window.__joya.applyLang(); }, l);
   const each = async (p, name, prep) => {
+    if (!SCENES.has(name)) return;
     for (const l of LANGS) {
       await setLang(p, l);
       if (prep) await p.evaluate(prep, l);
@@ -32,6 +34,7 @@ const LANGS = (process.env.LANGS || 'ja,en,es,pt,de,fr,it,ko,zh-TW,id,ru,vi,tr,t
   };
 
   // フィーチャーグラフィックの背景
+  if (SCENES.has('feature')) {
   const fctx = await b.newContext({ viewport: { width: 1024, height: 500 }, deviceScaleFactor: 1 });
   const f = await fctx.newPage();
   await load(f);
@@ -39,6 +42,7 @@ const LANGS = (process.env.LANGS || 'ja,en,es,pt,de,fr,it,ko,zh-TW,id,ru,vi,tr,t
   await f.waitForTimeout(1500);
   await shot(f, path.join(RAW, 'feature-bg.png'));
   await fctx.close();
+  }
 
   const ctx = await b.newContext({ viewport: { width: 960, height: 540 }, deviceScaleFactor: 2 });
   await ctx.addInitScript(() => { try { localStorage.setItem('joya-best-108', '11254'); } catch {} });
@@ -77,10 +81,11 @@ const LANGS = (process.env.LANGS || 'ja,en,es,pt,de,fr,it,ko,zh-TW,id,ru,vi,tr,t
   });
   await p.evaluate(() => { document.getElementById('popups').innerHTML = ''; });
 
-  // 年越しのカウントダウン
+  // 年越しのカウントダウン（共鳴の光が消えるのを待ってから時計を止める）
+  await p.waitForTimeout(6000);
   await p.evaluate(() => {
     const g = window.__joya.game;
-    g.count = 107; g.state = 'countdown';
+    g.count = 107; g.state = 'countdown'; g.frozen = true; // 時計を止めて、年明けで帯が消えないようにする
     document.getElementById('clock').textContent = '23:59:57';
   });
   await each(p, 'countdown', () => {
