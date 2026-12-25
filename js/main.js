@@ -672,11 +672,13 @@ async function takeRedo() {
 }
 
 // ---- シェア ----
-const SHARE_URL = 'https://techgym.jp/column/claude-code-game-joya/';
+const SHARE_URL = 'https://techgymjp.github.io/joya/'; // Web 版（GitHub Pages）
+const SHARE_TAG = '#techgym'; // 全言語の共有文に付けるハッシュタグ
 async function shareResult() {
   const r = game.lastResult;
   if (!r) return;
-  const text = tr('shareText', r.score, r.rank, r.combo, r.redo);
+  const body = tr('shareText', r.score, r.rank, r.combo, r.redo);
+  const text = body.includes(SHARE_TAG) ? body : `${body} ${SHARE_TAG}`;
   try {
     if (Plugins.Share) {
       await Plugins.Share.share({ title: tr('pageTitle'), text, url: SHARE_URL, dialogTitle: tr('share') });
